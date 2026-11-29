@@ -1,4 +1,4 @@
-# Xavfsizlik holati (v30)
+# Xavfsizlik holati (v43)
 
 ## Himoyalar
 - Seed qurilmada AES-256-GCM bilan shifrlanadi (PBKDF2 600 000 + 12 so'zdan olingan kalit).
@@ -12,12 +12,12 @@
 - Mustaqil xavfsizlik auditi.
 - Jonli tarmoqda uzoq muddatli sinov.
 - Hardware wallet / multisig qo'llab-quvvatlashi.
-- Android kodi kompilyatsiya qilinmagan (faqat sintaksis tekshirilgan).
+- Android ilova GitHub Actions (.github/workflows/android.yml) da yig'iladi, lekin haqiqiy qurilmalarda keng sinovdan o'tmagan.
 - Qisqa PIN (6 xona) Argon2id bilan ham yetarli emas: katta summa uchun uzun parol yoki maxfiy so'zlar bilan kirish tavsiya etiladi.
 
 ## Tekshirish
 ```
-cd pwa && npm i playwright hash-wasm @ton/ton @ton/core @ton/crypto tweetnacl && node tests/run-all.js
+cd pwa && npm ci && npx playwright install chromium && node tests/run-all.js
 sha256sum pwa/index.html   # SHA256SUMS bilan solishtiring
 ```
-Uchinchi tomon kutubxonasi: hash-wasm 4.12.0 (MIT), tools/argon2.umd.min.js.
+Uchinchi tomon kutubxonasi: hash-wasm 4.13.0 (MIT), tools/argon2.umd.min.js.

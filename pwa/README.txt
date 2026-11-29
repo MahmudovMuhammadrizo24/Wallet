@@ -1,4 +1,4 @@
-MENING HAMYONIM, telefonga o'rnatiladigan (PWA) to'plam, versiya 25
+MENING HAMYONIM, telefonga o'rnatiladigan (PWA) to'plam, versiya 43
 
 Papkada: index.html (ilovaning o'zi), manifest.webmanifest, sw.js, _headers va ikonkalar.
 Hammasi bitta papkada, bir xil manzilda turishi kerak. index.html ni to'g'ridan-to'g'ri ochsangiz ham ishlaydi,
@@ -15,7 +15,7 @@ lekin telefonga o'rnatish (oflayn ochilish) faqat https manzildan ishlaydi.
    - Ilovani faqat O'ZINGIZ nazorat qiladigan hisobda joylashtiring. Hosting egasi fayllarni almashtira olsa,
      ilova kodini o'zgartirib, so'zlaringizni o'g'irlashi mumkin. Manzilni hech kimga bermang.
    - index.html yaxlitligi (SHA-256):
-       db84302009d6aa646c0302b0ec4a0ee40942225c35e85077a039d8a2bf10e188
+       1c1d7a02b8c1ac16c9d1a5b277d895c45ceb603d8d4c15e199ad744c53e192a5
      Tekshirish: Linux/Mac: sha256sum index.html   Windows: certutil -hashfile index.html SHA256
    - Ma'lumotlar brauzerda MANZIL (domen) bo'yicha alohida saqlanadi. Ko'chirish uchun eskisida "Zaxira faylini yuklab olish",
      yangisida "Hamyon kiritish" -> "Zaxira faylini yuklash" va so'zlarni kiriting.
@@ -25,7 +25,18 @@ lekin telefonga o'rnatish (oflayn ochilish) faqat https manzildan ishlaydi.
    Yangi fayllarni shu manzilga qayta joylang. Ilova keyingi ochilishda o'zini yangilaydi. Eski hamyon va zaxira fayllari
    o'zgarishsiz ishlaydi (saqlash formati v9 bilan bir xil).
 
-4) VERSIYA 12 NIMA O'ZGARTIRDI
+4) VERSIYA 43 NIMA O'ZGARTIRDI
+   - PWA belgilari (icon-*.png, apple-touch-icon.png) endi repozitoriyda bor: avval ular .gitignore tufayli tushib qolgan,
+     service worker esa ularni keshlay olmay, oflayn rejim o'rnatilmay qolardi.
+   - Aktiv sahifasidagi balans yangilangandan keyin ham "..." bo'lib qolmaydi va "yashirish" tugmasiga bo'ysunadi.
+   - Qo'lda kiritilgan miqdorda "12abc" kabi xato qiymat rad etiladi (avval 12 deb saqlanardi).
+   - Mining sahifasi Sozlamalar ichida: pastki menyuda Sozlamalar belgilanadi, "Orqaga" Sozlamalarga qaytaradi.
+   - Diagrammalar: narx/balans hali kelmagan bo'lsa "aktivlaringiz yo'q" emas, to'g'ri xabar chiqadi.
+   - So'z qutilari tor ekranda 2 ustun: so'zlar kesilmaydi, raqam bilan ustma-ust tushmaydi.
+   - Face ID kartasiga sarlavha, aktiv sahifasidagi takroriy "Orqaga" tugmasi olib tashlandi.
+   - hash-wasm (Argon2) 4.13.0 ga yangilandi. Saqlash formati o'zgarmagan.
+
+5) VERSIYA 12 NIMA O'ZGARTIRDI
    - PIN bilan tez kirish (Xavfsizlik sahifasida yoqiladi): 6 xonali PIN so'zlarni shu qurilmada shifrlab saqlaydi, 5 marta xato kiritilsa o'chadi.
      Yuborishda so'zlar baribir so'raladi. PIN ni yoqish ixtiyoriy.
    - Kontaktlar sahifasi (Sozlamalar ichida): manzillar kitobini qo'shish, ko'rish va o'chirish. Yuborishda ro'yxatdan tanlanadi.

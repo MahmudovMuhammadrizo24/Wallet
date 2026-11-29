@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ilova belgisi (PWA logotipi bilan bir xil): 108dp adaptiv belgi, xavfsiz hudud markazda -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <group
+        android:pivotX="60"
+        android:pivotY="60"
+        android:scaleX="0.62"
+        android:scaleY="0.62">
+        <path
+            android:pathData="M30,44 L74,28 A7,7 0 0 1 83.5,34.5 V44"
+            android:strokeColor="#8CFFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="6" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M38,42 H82 A12,12 0 0 1 94,54 V76 A12,12 0 0 1 82,88 H38 A12,12 0 0 1 26,76 V54 A12,12 0 0 1 38,42 Z" />
+        <path
+            android:fillColor="#FFC72C"
+            android:pathData="M69,65 A9,9 0 1 0 87,65 A9,9 0 1 0 69,65 Z" />
+        <path
+            android:fillColor="#0A3F7A"
+            android:pathData="M75,65 A3,3 0 1 0 81,65 A3,3 0 1 0 75,65 Z" />
+    </group>
+</vector>
