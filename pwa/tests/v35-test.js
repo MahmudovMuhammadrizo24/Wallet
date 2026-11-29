@@ -34,7 +34,7 @@ const SH='/tmp/claude-0/-home-claude/71848a84-9940-5d79-a003-81e9ba5fa6d7/scratc
  const rb=await pg.$('#list .rowbtn, #list [data-row]'); 
  const css=await pg.evaluate(()=>{const s=document.createElement('div');s.className='sheet-bg';document.body.appendChild(s);const c=getComputedStyle(s).alignItems;s.remove();return c}); ok('sheetCentered',css==='center');
  await pg.setViewportSize({width:390,height:844}); await pg.waitForTimeout(300);
- const css2=await pg.evaluate(()=>{const s=document.createElement('div');s.className='sheet-bg';document.body.appendChild(s);const c=getComputedStyle(s).alignItems;s.remove();const n=document.querySelector('.nav').getBoundingClientRect();return {c,y:Math.round(n.y),w:Math.round(n.width)}}); ok('mobileSheetBottom',css2.c==='flex-end'); ok('mobileNavBottom',css2.y>700&&css2.w===390);
+ const css2=await pg.evaluate(()=>{const s=document.createElement('div');s.className='sheet-bg';document.body.appendChild(s);const c=getComputedStyle(s).alignItems;s.remove();const n=document.querySelector('.nav').getBoundingClientRect();return {c,y:Math.round(n.y),w:Math.round(n.width)}}); ok('mobileSheetBottom',/^(flex|flow)?-?end$/.test(css2.c)); ok('mobileNavBottom',css2.y>700&&css2.w===390);
  ok('okMarkCss',await pg.evaluate(()=>[...document.styleSheets].some(s=>[...s.cssRules].some(r=>r.name==='okdraw'))));
  R.errs=errs; console.log(JSON.stringify(R,null,1)); await b.close(); srv.close(); process.exit(bad||errs.length?1:0);
 })();

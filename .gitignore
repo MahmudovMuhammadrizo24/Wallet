@@ -1,4 +1,7 @@
 node_modules/
 *.png
+# PWA belgilari manifest va service worker uchun kerak (tools/icons33.js bilan yaratiladi)
+!pwa/*.png
 build/
 .gradle/
+__pycache__/
