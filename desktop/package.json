@@ -1,0 +1,43 @@
+{
+  "name": "hamyon-desktop",
+  "productName": "Mening Hamyonim",
+  "version": "1.0.0",
+  "description": "Mening Hamyonim - kompyuter uchun ilova (Windows, macOS, Linux)",
+  "author": "Muhammadrizo",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "copy-web": "node scripts/copy-web.js",
+    "icon": "node scripts/make-icon.js",
+    "start": "npm run copy-web && electron .",
+    "dist:win": "npm run copy-web && electron-builder --win",
+    "dist:mac": "npm run copy-web && electron-builder --mac",
+    "dist:linux": "npm run copy-web && electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "45.3.4",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.hamyon.wallet.desktop",
+    "productName": "Mening Hamyonim",
+    "artifactName": "MeningHamyonim-${version}-${os}-${arch}.${ext}",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "www/**/*"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mening Hamyonim"
+    },
+    "mac": { "target": ["dmg"], "category": "public.app-category.finance", "icon": "build/icon.png" },
+    "linux": { "target": ["AppImage"], "category": "Finance", "icon": "build/icon.png" }
+  }
+}
