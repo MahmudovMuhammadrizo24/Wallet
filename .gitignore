@@ -2,3 +2,5 @@ node_modules/
 *.png
 build/
 .gradle/
+!desktop/build/
+!desktop/build/icon.png
